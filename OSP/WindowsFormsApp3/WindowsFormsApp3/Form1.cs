@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace PersonBehaviourMarkovModel
+namespace WindowsFormsApp3
 {
     public partial class Form1 : Form
     {
@@ -34,24 +34,78 @@ namespace PersonBehaviourMarkovModel
         }
         private void btnCalculateProbability_Click(object sender, EventArgs e)
         {
-            if (rbDay1Grow.Checked == true &&
-                rbDay2Grow.Checked == true &&
-                rbDay3Same.Checked == true)
-            {
-                lblProbabilityShow.Text = Convert.ToString(grow_grow * grow_same);
-            }
-            else if (rbDay1Falls.Checked == true &&
-                     rbDay3Same.Checked == true)
-            {
-                double probability = (falls_falls * falls_same) +
-                                     (falls_same * same_same) +
-                                     (falls_grow * grow_same);
+            double toGrow = 0, toSame = 0, toFalls = 0;
 
-                lblProbabilityShow.Text = Convert.ToString(probability);
+            if (rbDay1Grow.Checked)
+            {
+                toGrow = grow_grow; toSame = grow_same; toFalls = grow_falls;
+            }
+            else if (rbDay1Same.Checked)
+            {
+                toGrow = same_grow; toSame = same_same; toFalls = same_falls;
+            }
+            else if (rbDay1Falls.Checked)
+            {
+                toGrow = falls_grow; toSame = falls_same; toFalls = falls_falls;
+            }
+
+            bool isTomorrowSelected = rbDay2Grow.Checked || rbDay2Same.Checked || rbDay2Falls.Checked;
+
+            if (isTomorrowSelected)
+            {
+                double prob1 = 0;
+                if (rbDay2Grow.Checked) prob1 = toGrow;
+                else if (rbDay2Same.Checked) prob1 = toSame;
+                else if (rbDay2Falls.Checked) prob1 = toFalls;
+
+                double prob2 = 0; 
+                if (rbDay2Grow.Checked)
+                {
+                    if (rbDay3Grow.Checked) prob2 = grow_grow;
+                    else if (rbDay3Same.Checked) prob2 = grow_same;
+                    else if (rbDay3Falls.Checked) prob2 = grow_falls;
+                }
+                else if (rbDay2Same.Checked)
+                {
+                    if (rbDay3Grow.Checked) prob2 = same_grow;
+                    else if (rbDay3Same.Checked) prob2 = same_same;
+                    else if (rbDay3Falls.Checked) prob2 = same_falls;
+                }
+                else if (rbDay2Falls.Checked)
+                {
+                    if (rbDay3Grow.Checked) prob2 = falls_grow;
+                    else if (rbDay3Same.Checked) prob2 = falls_same;
+                    else if (rbDay3Falls.Checked) prob2 = falls_falls;
+                }
+
+                double totalProb = prob1 * prob2;
+                lblProbabilityShow.Text = Convert.ToString(totalProb);
             }
             else
             {
-                lblProbabilityShow.Text = "There is no calculated data.";
+                double pathViaGrow = 0, pathViaSame = 0, pathViaFalls = 0;
+
+                if (rbDay3Grow.Checked)
+                {
+                    pathViaGrow = toGrow * grow_grow;
+                    pathViaSame = toSame * same_grow;
+                    pathViaFalls = toFalls * falls_grow;
+                }
+                else if (rbDay3Same.Checked)
+                {
+                    pathViaGrow = toGrow * grow_same;
+                    pathViaSame = toSame * same_same;
+                    pathViaFalls = toFalls * falls_same;
+                }
+                else if (rbDay3Falls.Checked)
+                {
+                    pathViaGrow = toGrow * grow_falls;
+                    pathViaSame = toSame * same_falls;
+                    pathViaFalls = toFalls * falls_falls;
+                }
+
+                double totalProb = pathViaGrow + pathViaSame + pathViaFalls;
+                lblProbabilityShow.Text = Convert.ToString(totalProb);
             }
         }
     }

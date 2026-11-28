@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\GitHub\\University\\OSP\\ConsoleApplication4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FF157369-2875-464A-B5E5-C2F59DA908C8}|ConsoleApplication4\\ConsoleApplication4.vcxproj|D:\\GitHub\\University\\OSP\\ConsoleApplication4\\ConsoleApplication4\\zad1.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{FF157369-2875-464A-B5E5-C2F59DA908C8}|ConsoleApplication4\\ConsoleApplication4.vcxproj|solutionrelative:ConsoleApplication4\\zad1.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "zad1.c",
+              "DocumentMoniker": "D:\\GitHub\\University\\OSP\\ConsoleApplication4\\ConsoleApplication4\\zad1.c",
+              "RelativeDocumentMoniker": "ConsoleApplication4\\zad1.c",
+              "ToolTip": "D:\\GitHub\\University\\OSP\\ConsoleApplication4\\ConsoleApplication4\\zad1.c*",
+              "RelativeToolTip": "ConsoleApplication4\\zad1.c*",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAAE0AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-11-16T09:39:47.478Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

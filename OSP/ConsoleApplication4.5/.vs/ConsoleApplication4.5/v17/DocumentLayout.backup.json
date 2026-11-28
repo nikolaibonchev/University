@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\GitHub\\University\\OSP\\ConsoleApplication4.5\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8D48F545-7150-441F-B8B8-3A7376F51F5F}|ConsoleApplication4.5\\ConsoleApplication4.5.vcxproj|D:\\GitHub\\University\\OSP\\ConsoleApplication4.5\\ConsoleApplication4.5\\ConsoleApplication4.5.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8D48F545-7150-441F-B8B8-3A7376F51F5F}|ConsoleApplication4.5\\ConsoleApplication4.5.vcxproj|solutionrelative:ConsoleApplication4.5\\ConsoleApplication4.5.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ConsoleApplication4.5.c",
+              "DocumentMoniker": "D:\\GitHub\\University\\OSP\\ConsoleApplication4.5\\ConsoleApplication4.5\\ConsoleApplication4.5.c",
+              "RelativeDocumentMoniker": "ConsoleApplication4.5\\ConsoleApplication4.5.c",
+              "ToolTip": "D:\\GitHub\\University\\OSP\\ConsoleApplication4.5\\ConsoleApplication4.5\\ConsoleApplication4.5.c*",
+              "RelativeToolTip": "ConsoleApplication4.5\\ConsoleApplication4.5.c*",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAAGwAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-11-16T10:15:00.465Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

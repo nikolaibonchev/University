@@ -1,0 +1,6 @@
+﻿  zad1.c
+D:\GitHub\University\OSP\ConsoleApplication4\ConsoleApplication4\zad1.c(78,11): error C2086: 'Node *root': redefinition
+      D:\GitHub\University\OSP\ConsoleApplication4\ConsoleApplication4\zad1.c(51,11):
+      see declaration of 'root'
+  
+D:\GitHub\University\OSP\ConsoleApplication4\ConsoleApplication4\zad1.c(79,1): error C2143: syntax error: missing ';' before '}'
