@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 115">
+            <defs>
+              <linearGradient id="starStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e84b9d" />
+                <stop offset="100%" stop-color="#f2a950" />
+              </linearGradient>
+              <radialGradient id="starFill" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#9e28f5" />
+                <stop offset="100%" stop-color="#8316db" />
+              </radialGradient>
+            </defs>
+            <polygon
+              points="60,6 76,40 114,45 86,71 93,108 60,90 27,108 34,71 6,45 44,40"
+              fill="url(#starFill)"
+              stroke="url(#starStroke)"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+          </svg>
