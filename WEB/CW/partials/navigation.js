@@ -18,7 +18,7 @@ const navigationTemplate = () => html `
         <p class="nav-label">myWorkout</p>
       </a>
 
-      <a class="nav-item" href="/" tabindex="0">
+      <a class="nav-item" href="/settings" tabindex="0">
         <div class="nav-icon">
           <img src="assets/icons/settings.svg"/>
         </div>

@@ -24,7 +24,29 @@ const myWorkoutTemplate = () => html `
 </section>
 `;
 
-export default function myWorkoutView () {
-    const root = document.querySelector('main');
-    render(myWorkoutTemplate(), root);
+const workoutEditTemplate = () => html `
+<section aria-label="Edit Workout">
+      <h1 class="section-title">Edit Workout</h1>
+    </section>
+`;
+
+const workoutOtherTemplate = () => html `
+<section aria-label="Other Workouts">
+      <h1 class="section-title">Other Workouts</h1>
+    </section>
+`;
+
+export function myWorkoutView () {
+  const root = document.querySelector('main');
+  render(myWorkoutTemplate(), root);
+}
+
+export function editWorkoutView (){
+  const root = document.querySelector('main');
+  render(workoutEditTemplate(), root);
+}
+
+export function otherWorkoutView () {
+  const root = document.querySelector('main');
+  render(workoutOtherTemplate(), root);
 }

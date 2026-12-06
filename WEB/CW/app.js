@@ -1,12 +1,15 @@
 import page from "//unpkg.com/page/page.mjs";
 import {initNavigation, subNavigation} from "./partials/navigation.js";
 import progressionView from "./views/progression.js";
-import myWorkoutView from "./views/myWorkout.js";
+import {myWorkoutView, editWorkoutView, otherWorkoutView} from "./views/myWorkout.js";
+import page404View from "./views/404.js";
 
 initNavigation();
 
 page('/', () => page.redirect('/progression'));
 page('/progression', () => {subNavigation(false); progressionView();});
 page('/myworkout/workout', () => {subNavigation(true); myWorkoutView();});
-//page('*', notfound); // Register catch-all (404)
+page('/myworkout/edit', () => {subNavigation(true); editWorkoutView();});
+page('/myworkout/other', () => {subNavigation(true); otherWorkoutView();});
+page('*', page404View);
 page.start();
