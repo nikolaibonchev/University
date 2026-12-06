@@ -1,0 +1,191 @@
+let data = {
+  days: {
+    monday: {
+      exercises: {
+        ex_1: {
+          completed: true,
+          name: "Push-ups",
+          sets: {
+            set_1: { actualReps: 16, targetReps: 15 },
+            set_2: { actualReps: 15, targetReps: 15 },
+            set_3: { actualReps: 15, targetReps: 15 },
+            moreCount: 1
+          }
+        },
+        ex_2: {
+          completed: true,
+          name: "Parallel Bar Dips",
+          sets: {
+            set_1: { actualReps: 12, targetReps: 10 },
+            set_2: { actualReps: 12, targetReps: 10 },
+            set_3: { actualReps: 12, targetReps: 10 },
+            moreCount: 6
+          }
+        },
+        ex_3: {
+          completed: true,
+          name: "Pike Push-ups",
+          sets: {
+            set_1: { actualReps: 10, targetReps: 10 },
+            set_2: { actualReps: 10, targetReps: 10 },
+            set_3: { actualReps: 8, targetReps: 10 },
+            moreCount: 0
+          }
+        }
+      },
+      isDayCompleted: true,
+      workoutName: "Push"
+    },
+    tuesday: {
+      exercises: {
+        ex_1: {
+          completed: true,
+          name: "Pull-ups",
+          sets: {
+            set_1: { actualReps: 9, targetReps: 8 },
+            set_2: { actualReps: 7, targetReps: 7 },
+            set_3: { actualReps: 6, targetReps: 6 },
+            moreCount: 1
+          }
+        },
+        ex_2: {
+          completed: true,
+          name: "Australian Pull-ups",
+          sets: {
+            set_1: { actualReps: 12, targetReps: 12 },
+            set_2: { actualReps: 12, targetReps: 12 },
+            set_3: { actualReps: 12, targetReps: 12 },
+            moreCount: 0
+          }
+        },
+        ex_3: {
+          completed: true,
+          name: "Chin-ups",
+          sets: {
+            set_1: { actualReps: 8, targetReps: 8 },
+            set_2: { actualReps: 7, targetReps: 7 },
+            set_3: { actualReps: 5, targetReps: 5 },
+            moreCount: 0
+          }
+        }
+      },
+      isDayCompleted: true,
+      workoutName: "Pull"
+    },
+    thursday: {
+      exercises: {
+        ex_1: {
+          completed: true,
+          name: "Bulgarian Split Squats (per leg)",
+          sets: {
+            set_1: { actualReps: 12, targetReps: 12 },
+            set_2: { actualReps: 12, targetReps: 12 },
+            set_3: { actualReps: 12, targetReps: 12 },
+            moreCount: 0
+          }
+        },
+        ex_2: {
+          completed: false,
+          name: "Jump Squats",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 15 },
+            set_2: { actualReps: 0, targetReps: 15 },
+            set_3: { actualReps: 0, targetReps: 15 },
+            moreCount: 0
+          }
+        },
+        ex_3: {
+          completed: false,
+          name: "Calf Raises",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 15 },
+            set_2: { actualReps: 0, targetReps: 15 },
+            set_3: { actualReps: 0, targetReps: 15 },
+            moreCount: 0
+          }
+        }
+      },
+      isDayCompleted: false,
+      workoutName: "Legs"
+    },
+    friday: {
+      exercises: {
+        ex_1: {
+          completed: false,
+          name: "Diamond Push-ups",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 12 },
+            set_2: { actualReps: 0, targetReps: 12 },
+            set_3: { actualReps: 0, targetReps: 12 },
+            moreCount: 0
+          }
+        },
+        ex_2: {
+          completed: false,
+          name: "Neutral Grip Pull-ups",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 8 },
+            set_2: { actualReps: 0, targetReps: 8 },
+            set_3: { actualReps: 0, targetReps: 8 },
+            moreCount: 0
+          }
+        },
+        ex_3: {
+          completed: false,
+          name: "Bench Dips",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 15 },
+            set_2: { actualReps: 0, targetReps: 15 },
+            set_3: { actualReps: 0, targetReps: 15 },
+            moreCount: 0
+          }
+        }
+      },
+      isDayCompleted: false,
+      workoutName: "Upper Body"
+    },
+    saturday: {
+      exercises: {
+        ex_1: {
+          completed: false,
+          name: "Hanging Leg Raises",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 10 },
+            set_2: { actualReps: 0, targetReps: 10 },
+            set_3: { actualReps: 0, targetReps: 10 },
+            moreCount: 0
+          }
+        },
+        ex_2: {
+          completed: false,
+          name: "V-ups",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 15 },
+            set_2: { actualReps: 0, targetReps: 15 },
+            set_3: { actualReps: 0, targetReps: 15 },
+            moreCount: 0
+          }
+        },
+        ex_3: {
+          completed: false,
+          name: "Superman Back Extensions",
+          sets: {
+            set_1: { actualReps: 0, targetReps: 15 },
+            set_2: { actualReps: 0, targetReps: 15 },
+            set_3: { actualReps: 0, targetReps: 15 },
+            moreCount: 0
+          }
+        }
+      },
+      isDayCompleted: false,
+      workoutName: "Core"
+    }
+  },
+  summary: {
+    targetTrainingDays: 5,
+    trainedDaysCount: 2
+  },
+  week: 49
+};
+
+export default data;
