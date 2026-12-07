@@ -1,4 +1,4 @@
-let data = {
+export let data = {
   days: {
     monday: {
       exercises: {
@@ -103,6 +103,16 @@ let data = {
             set_3: { actualReps: 0, targetReps: 15 },
             moreCount: 0
           }
+        },
+        ex_4: {
+          completed: true,
+          name: "Bulgarian Split Squats (per leg)",
+          sets: {
+            set_1: { actualReps: 12, targetReps: 12 },
+            set_2: { actualReps: 12, targetReps: 12 },
+            set_3: { actualReps: 12, targetReps: 12 },
+            moreCount: 0
+          }
         }
       },
       isDayCompleted: false,
@@ -188,4 +198,10 @@ let data = {
   week: 49
 };
 
-export default data;
+export function getToday(data){
+  return Object.values(data.days).find(day => !day.isDayCompleted);
+}
+
+export function updateToday(data){
+
+}
