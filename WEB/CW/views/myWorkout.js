@@ -53,7 +53,7 @@ const doExerciseTemplate = (item) => html `
           <td>
             <div class="counter">
               <button type="button" class="btn--square" aria-label="Decrease">−</button>
-                <p class="counter-value">0</p>
+                <p class="counter-value">${item.sets.set_1.actualReps}</p>
               <button type="button" class="btn--square" aria-label="Increase">+</button>
             </div>
           </td>
@@ -63,7 +63,7 @@ const doExerciseTemplate = (item) => html `
           <td>
             <div class="counter">
               <button type="button" class="btn--square" aria-label="Decrease">−</button>
-                <p class="counter-value">0</p>
+                <p class="counter-value">${item.sets.set_2.actualReps}</p>
               <button type="button" class="btn--square" aria-label="Increase">+</button>
             </div>
           </td>
@@ -73,7 +73,7 @@ const doExerciseTemplate = (item) => html `
           <td>
             <div class="counter">
               <button type="button" class="btn--square" aria-label="Decrease">−</button>
-                <p class="counter-value">0</p>
+                <p class="counter-value">${item.sets.set_3.actualReps}</p>
               <button type="button" class="btn--square" aria-label="Increase">+</button>
             </div>
           </td>
@@ -103,11 +103,12 @@ function onClick (e){
   const day = localStorage.getItem("day");
 
   let exs = data.days[day].exercises;
-  console.log(exs);
-  for (let ex of exs){
-
-  }
-  render(doExerciseTemplate(data.day.exercis), root);
+  let ex = {};
+  Object.values(exs).forEach(element => {
+    if(element.name == exName) ex = element;
+  });
+  console.log(ex);
+  render(doExerciseTemplate(ex), root);
 }
 
 const workoutOtherTemplate = () => html `

@@ -79,8 +79,8 @@ export let data = {
           name: "Bulgarian Split Squats (per leg)",
           sets: {
             set_1: { actualReps: 12, targetReps: 12 },
-            set_2: { actualReps: 12, targetReps: 12 },
-            set_3: { actualReps: 12, targetReps: 12 },
+            set_2: { actualReps: 11, targetReps: 12 },
+            set_3: { actualReps: 11, targetReps: 12 },
             moreCount: 0
           }
         },
@@ -88,7 +88,7 @@ export let data = {
           completed: false,
           name: "Jump Squats",
           sets: {
-            set_1: { actualReps: 0, targetReps: 15 },
+            set_1: { actualReps: 2, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
             moreCount: 0
@@ -99,21 +99,11 @@ export let data = {
           name: "Calf Raises",
           sets: {
             set_1: { actualReps: 0, targetReps: 15 },
-            set_2: { actualReps: 0, targetReps: 15 },
+            set_2: { actualReps: 14, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
             moreCount: 0
           }
         },
-        ex_4: {
-          completed: true,
-          name: "Bulgarian Split Squats (per leg)",
-          sets: {
-            set_1: { actualReps: 12, targetReps: 12 },
-            set_2: { actualReps: 12, targetReps: 12 },
-            set_3: { actualReps: 12, targetReps: 12 },
-            moreCount: 0
-          }
-        }
       },
       isDayCompleted: false,
       workoutName: "Legs"
