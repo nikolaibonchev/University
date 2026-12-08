@@ -199,7 +199,12 @@ export let data = {
 };
 
 export function getToday(data){
-  return Object.values(data.days).find(day => !day.isDayCompleted);
+  for (let [key, day] of Object.entries(data.days)){
+    if(!day.isDayCompleted){
+      localStorage.setItem("day", key);
+      return day;
+    }
+  }
 }
 
 export function updateToday(data){

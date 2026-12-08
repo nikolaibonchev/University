@@ -1,4 +1,5 @@
 import { html, render } from 'https://unpkg.com/lit-html?module';
+import { data } from '../utility/data.js';
 
 const myWorkoutTemplate = (item) => html `
 <section aria-label="Today's workout">
@@ -34,10 +35,10 @@ const workoutEditTemplate = (item) => html `
     </section>
 `;
 
-const doExerciseTemplate = () => html `
+const doExerciseTemplate = (item) => html `
 <section class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <article class="panel panel--modal">
-    <h2 id="modal-title" class="panel-header">Pull-ups</h2>
+    <h2 id="modal-title" class="panel-header">${item.name}</h2>
 
     <table class="series-table">
       <thead>
@@ -97,8 +98,16 @@ function populateEditDays (day){
 }
 
 function onClick (e){
+  const exName = e.target.textContent;
   const root = document.querySelector('section');
-  render(doExerciseTemplate(), root);
+  const day = localStorage.getItem("day");
+
+  let exs = data.days[day].exercises;
+  console.log(exs);
+  for (let ex of exs){
+
+  }
+  render(doExerciseTemplate(data.day.exercis), root);
 }
 
 const workoutOtherTemplate = () => html `
