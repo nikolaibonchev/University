@@ -79,8 +79,8 @@ export let data = {
           name: "Bulgarian Split Squats (per leg)",
           sets: {
             set_1: { actualReps: 12, targetReps: 12 },
-            set_2: { actualReps: 11, targetReps: 12 },
-            set_3: { actualReps: 11, targetReps: 12 },
+            set_2: { actualReps: 12, targetReps: 12 },
+            set_3: { actualReps: 12, targetReps: 12 },
             moreCount: 0
           }
         },
@@ -88,7 +88,7 @@ export let data = {
           completed: false,
           name: "Jump Squats",
           sets: {
-            set_1: { actualReps: 2, targetReps: 15 },
+            set_1: { actualReps: 0, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
             moreCount: 0
@@ -99,7 +99,7 @@ export let data = {
           name: "Calf Raises",
           sets: {
             set_1: { actualReps: 0, targetReps: 15 },
-            set_2: { actualReps: 14, targetReps: 15 },
+            set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
             moreCount: 0
           }
@@ -188,6 +188,10 @@ export let data = {
   week: 49
 };
 
+let exercisesList = {
+
+}
+
 export function getToday(data){
   for (let [key, day] of Object.entries(data.days)){
     if(!day.isDayCompleted){
@@ -197,6 +201,31 @@ export function getToday(data){
   }
 }
 
-export function updateToday(data){
+export function updateExercise(values, name){
+  let today = localStorage.getItem("day");
+  let isCompleted = true;
+  let n = 0;
+  for (let ex in data.days[today].exercises){
+    if(data.days[today].exercises[ex].name == name){
+      for(let i = 1; i < 4; i++){
+        data.days[today].exercises[ex].sets[`set_${i}`].actualReps = values[n];
+        if(values[n] < 0) isCompleted = false;
+        n++;
+      }
+      data.days[today].exercises[ex].completed = isCompleted;
+    }
+  }
 
+  updateDay();
+}
+
+function updateDay (){
+  let today = localStorage.getItem("day");
+  let exAmount = Object.keys(data.days[today].exercises).length;
+  let numCompleted = 0;
+  for(let ex in data.days[today].exercises){
+    if(data.days[today].exercises[ex].completed == true) numCompleted++;
+  }
+  
+  numCompleted == exAmount? data.days[today].isDayCompleted = true : data.days[today].isDayCompleted = false;
 }

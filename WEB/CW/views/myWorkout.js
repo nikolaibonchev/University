@@ -1,5 +1,5 @@
 import { html, render } from 'https://unpkg.com/lit-html?module';
-import { data } from '../utility/data.js';
+import { data, updateExercise } from '../utility/data.js';
 
 const myWorkoutTemplate = (item) => html `
 <section aria-label="Today's workout">
@@ -8,7 +8,7 @@ const myWorkoutTemplate = (item) => html `
 
   <div class="card-grid card-grid--row">
     ${Object.values(item.exercises).map(ex => html `
-      <article @click=${onClick} class="card card--pill">
+      <article @click=${(e)=>exClick(e, ex)} class="card card--pill">
         <h2 class="card-header">${ex.name}</h2>
       </article>
     `)}
@@ -52,9 +52,7 @@ const doExerciseTemplate = (item) => html `
           <td>1</td>
           <td>
             <div class="counter">
-              <button type="button" class="btn--square" aria-label="Decrease">−</button>
-                <p class="counter-value">${item.sets.set_1.actualReps}</p>
-              <button type="button" class="btn--square" aria-label="Increase">+</button>
+              <input class="textField" type="text" value="${item.sets.set_1.actualReps}">
             </div>
           </td>
         </tr>
@@ -62,9 +60,7 @@ const doExerciseTemplate = (item) => html `
           <td>2</td>
           <td>
             <div class="counter">
-              <button type="button" class="btn--square" aria-label="Decrease">−</button>
-                <p class="counter-value">${item.sets.set_2.actualReps}</p>
-              <button type="button" class="btn--square" aria-label="Increase">+</button>
+              <input class="textField" type="text" value="${item.sets.set_2.actualReps}">
             </div>
           </td>
         </tr>
@@ -72,9 +68,7 @@ const doExerciseTemplate = (item) => html `
           <td>3</td>
           <td>
             <div class="counter">
-              <button type="button" class="btn--square" aria-label="Decrease">−</button>
-                <p class="counter-value">${item.sets.set_3.actualReps}</p>
-              <button type="button" class="btn--square" aria-label="Increase">+</button>
+              <input class="textField" type="text" value="${item.sets.set_3.actualReps}">
             </div>
           </td>
         </tr>
@@ -82,7 +76,7 @@ const doExerciseTemplate = (item) => html `
     </table>
   </article>
 
-  <button type="button" class="btn--lg">DONE</button>
+  <button @click="${(e) => doneClick (e, item.name)}" type="button" class="btn--lg">DONE</button>
 </section>
 `;
 
@@ -97,18 +91,19 @@ function populateEditDays (day){
     `)
 }
 
-function onClick (e){
-  const exName = e.target.textContent;
-  const root = document.querySelector('section');
-  const day = localStorage.getItem("day");
-
-  let exs = data.days[day].exercises;
-  let ex = {};
-  Object.values(exs).forEach(element => {
-    if(element.name == exName) ex = element;
-  });
-  console.log(ex);
+function exClick (e, ex){
+  const root = document.querySelector('#popup');
   render(doExerciseTemplate(ex), root);
+}
+
+function doneClick (e, exName){
+  let values = [];
+  const inputs = document.querySelectorAll("input");
+  inputs.forEach(element => values.push(Number(element.value)));
+
+  updateExercise(values, exName)
+
+  render(html ``, e.target.parentElement.parentElement);
 }
 
 const workoutOtherTemplate = () => html `

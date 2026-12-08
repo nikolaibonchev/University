@@ -298,6 +298,62 @@ section {
     0 6px 12px rgba(0, 0, 0, 0.12);
 }
 
+/* ===========================
+   Text Field (Input)
+   =========================== */
+.textField {
+  width: 100%;
+  max-width: 560px;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 999px;
+  background-color: #ffffff;
+  box-shadow:
+    inset 0 6px 10px -3px rgba(0, 0, 0, 0.26),
+    inset 0 -6px 10px -3px rgba(0, 0, 0, 0.26),
+    inset 26px 0 22px -10px rgba(0, 0, 0, 0.38),
+    inset -26px 0 22px -10px rgba(0, 0, 0, 0.38);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--text-dark);
+  text-align: center;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.textField::placeholder {
+  color: var(--text-dark);
+  opacity: 1;
+}
+
+.textField:focus::placeholder {
+  opacity: 0.4;
+}
+
+.textField:focus {
+  box-shadow:
+    inset 0 6px 10px -3px rgba(0, 0, 0, 0.26),
+    inset 0 -6px 10px -3px rgba(0, 0, 0, 0.26),
+    inset 26px 0 22px -10px rgba(0, 0, 0, 0.38),
+    inset -26px 0 22px -10px rgba(0, 0, 0, 0.38),
+    0 0 0 3px var(--yellow-main);
+}
+
+/* Вариант 1/3 от размера */
+.textField--sm {
+  width: calc(100% / 3);
+  max-width: 186px;
+  min-width: 110px;
+  padding: 12px 18px;
+  box-shadow:
+    inset 0 6px 10px -3px rgba(0, 0, 0, 0.26),
+    inset 0 -6px 10px -3px rgba(0, 0, 0, 0.26),
+    inset 18px 0 16px -8px rgba(0, 0, 0, 0.38),
+    inset -18px 0 16px -8px rgba(0, 0, 0, 0.38);
+}
+
 /* Таблица Serie / Count */
 .series-table {
   width: 100%;
