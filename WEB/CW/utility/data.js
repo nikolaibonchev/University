@@ -9,8 +9,8 @@ export let data = {
             set_1: { actualReps: 16, targetReps: 15 },
             set_2: { actualReps: 15, targetReps: 15 },
             set_3: { actualReps: 15, targetReps: 15 },
-            moreCount: 1
-          }
+          },
+          moreCount: 1
         },
         ex_2: {
           completed: true,
@@ -19,8 +19,8 @@ export let data = {
             set_1: { actualReps: 12, targetReps: 10 },
             set_2: { actualReps: 12, targetReps: 10 },
             set_3: { actualReps: 12, targetReps: 10 },
-            moreCount: 6
-          }
+          },
+          moreCount: 6
         },
         ex_3: {
           completed: true,
@@ -29,8 +29,8 @@ export let data = {
             set_1: { actualReps: 10, targetReps: 10 },
             set_2: { actualReps: 10, targetReps: 10 },
             set_3: { actualReps: 8, targetReps: 10 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         }
       },
       isDayCompleted: true,
@@ -45,8 +45,8 @@ export let data = {
             set_1: { actualReps: 9, targetReps: 8 },
             set_2: { actualReps: 7, targetReps: 7 },
             set_3: { actualReps: 6, targetReps: 6 },
-            moreCount: 1
-          }
+          },
+          moreCount: 1
         },
         ex_2: {
           completed: true,
@@ -55,8 +55,8 @@ export let data = {
             set_1: { actualReps: 12, targetReps: 12 },
             set_2: { actualReps: 12, targetReps: 12 },
             set_3: { actualReps: 12, targetReps: 12 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_3: {
           completed: true,
@@ -65,8 +65,8 @@ export let data = {
             set_1: { actualReps: 8, targetReps: 8 },
             set_2: { actualReps: 7, targetReps: 7 },
             set_3: { actualReps: 5, targetReps: 5 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         }
       },
       isDayCompleted: true,
@@ -81,8 +81,8 @@ export let data = {
             set_1: { actualReps: 12, targetReps: 12 },
             set_2: { actualReps: 12, targetReps: 12 },
             set_3: { actualReps: 12, targetReps: 12 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_2: {
           completed: false,
@@ -91,8 +91,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_3: {
           completed: false,
@@ -101,8 +101,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
       },
       isDayCompleted: false,
@@ -117,8 +117,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 12 },
             set_2: { actualReps: 0, targetReps: 12 },
             set_3: { actualReps: 0, targetReps: 12 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_2: {
           completed: false,
@@ -127,8 +127,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 8 },
             set_2: { actualReps: 0, targetReps: 8 },
             set_3: { actualReps: 0, targetReps: 8 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_3: {
           completed: false,
@@ -137,8 +137,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         }
       },
       isDayCompleted: false,
@@ -153,8 +153,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 10 },
             set_2: { actualReps: 0, targetReps: 10 },
             set_3: { actualReps: 0, targetReps: 10 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_2: {
           completed: false,
@@ -163,8 +163,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         },
         ex_3: {
           completed: false,
@@ -173,8 +173,8 @@ export let data = {
             set_1: { actualReps: 0, targetReps: 15 },
             set_2: { actualReps: 0, targetReps: 15 },
             set_3: { actualReps: 0, targetReps: 15 },
-            moreCount: 0
-          }
+          },
+          moreCount: 0
         }
       },
       isDayCompleted: false,
@@ -217,7 +217,7 @@ export function updateExercise(values, name){
         n++;
       }
       exercises[ex].completed = isCompleted;
-      exercises[ex].sets.moreCount = moreCount;
+      exercises[ex].moreCount = moreCount;
     }
   }
   updateDay();

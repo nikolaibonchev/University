@@ -33,7 +33,7 @@ const progressionTemplate = (item) => html `
             <article class="card">
               <h2 class="card-header">${ex.name}</h2>
               <div class="card-body">
-                <p class="stat-primary">+ ${ex.sets.moreCount} reps</p>
+                <p class="stat-primary">${ex.moreCount >= 0? `+${ex.moreCount}`: `${ex.moreCount}`} reps</p>
               </div>
             </article>  
           `)
