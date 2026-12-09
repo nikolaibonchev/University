@@ -52,7 +52,7 @@ const doExerciseTemplate = (item) => html `
           <td>1</td>
           <td>
             <div class="counter">
-              <input class="textField" type="text" value="${item.sets.set_1.actualReps}">
+              <input class="textField" type="text" value="${item.sets.set_1.actualReps}" onInput="this.value = this.value.replace(/[^0-9]/g, '')">
             </div>
           </td>
         </tr>
@@ -60,7 +60,7 @@ const doExerciseTemplate = (item) => html `
           <td>2</td>
           <td>
             <div class="counter">
-              <input class="textField" type="text" value="${item.sets.set_2.actualReps}">
+              <input class="textField" type="text" value="${item.sets.set_2.actualReps}" onInput="this.value = this.value.replace(/[^0-9]/g, '')">
             </div>
           </td>
         </tr>
@@ -68,7 +68,7 @@ const doExerciseTemplate = (item) => html `
           <td>3</td>
           <td>
             <div class="counter">
-              <input class="textField" type="text" value="${item.sets.set_3.actualReps}">
+              <input class="textField" type="text" value="${item.sets.set_3.actualReps}" onInput="this.value = this.value.replace(/[^0-9]/g, '')">
             </div>
           </td>
         </tr>

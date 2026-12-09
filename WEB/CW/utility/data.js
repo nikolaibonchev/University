@@ -205,26 +205,31 @@ export function updateExercise(values, name){
   let today = localStorage.getItem("day");
   let isCompleted = true;
   let n = 0;
-  for (let ex in data.days[today].exercises){
-    if(data.days[today].exercises[ex].name == name){
+  const exercises = data.days[today].exercises;
+  let moreCount = 0;
+  for (let ex in exercises){
+    if(exercises[ex].name == name){
       for(let i = 1; i < 4; i++){
-        data.days[today].exercises[ex].sets[`set_${i}`].actualReps = values[n];
-        if(values[n] < 0) isCompleted = false;
+        let set = exercises[ex].sets[`set_${i}`];
+        set.actualReps = values[n];
+        moreCount += set.actualReps - set.targetReps;
+        if(values[n] <= 0) isCompleted = false;
         n++;
       }
-      data.days[today].exercises[ex].completed = isCompleted;
+      exercises[ex].completed = isCompleted;
+      exercises[ex].sets.moreCount = moreCount;
     }
   }
-
   updateDay();
 }
 
 function updateDay (){
   let today = localStorage.getItem("day");
-  let exAmount = Object.keys(data.days[today].exercises).length;
+  const exercises = data.days[today].exercises;
+  let exAmount = Object.keys(exercises).length;
   let numCompleted = 0;
-  for(let ex in data.days[today].exercises){
-    if(data.days[today].exercises[ex].completed == true) numCompleted++;
+  for(let ex in exercises){
+    if(exercises[ex].completed == true) numCompleted++;
   }
   
   numCompleted == exAmount? data.days[today].isDayCompleted = true : data.days[today].isDayCompleted = false;

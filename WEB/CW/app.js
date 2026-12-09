@@ -5,13 +5,11 @@ import {myWorkoutView, editWorkoutView, otherWorkoutView} from "./views/myWorkou
 import page404View from "./views/404.js";
 import {data, getToday} from '../utility/data.js';
 
-const today = getToday(data);
-
 initNavigation();
 
 page('/', () => page.redirect('/progression'));
 page('/progression', () => {subNavigation(false); progressionView(data);});
-page('/myworkout/workout', () => {subNavigation(true); myWorkoutView(today);});
+page('/myworkout/workout', () => {subNavigation(true); myWorkoutView(getToday(data));});
 page('/myworkout/edit', () => {subNavigation(true); editWorkoutView(data);});
 page('/myworkout/other', () => {subNavigation(true); otherWorkoutView();});
 page('*', page404View);
