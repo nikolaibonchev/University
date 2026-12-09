@@ -1,7 +1,9 @@
 import page from "//unpkg.com/page/page.mjs";
 import {initNavigation, subNavigation} from "./partials/navigation.js";
 import progressionView from "./views/progression.js";
-import {myWorkoutView, editWorkoutView, otherWorkoutView} from "./views/myWorkout.js";
+import {myWorkoutView} from "./views/myWorkout/workout.js";
+import {editWorkoutView} from "./views/myWorkout/editWorkout.js";
+import {otherWorkoutView} from "./views/myWorkout/otherWorkout.js";
 import page404View from "./views/404.js";
 import {data, getToday} from '../utility/data.js';
 
