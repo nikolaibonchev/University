@@ -26,15 +26,15 @@ const addExerciseTemplate = (item, day) => html `
         <article  class="panel panel--modal">
           <h2 id="modal-title" class="panel-header">Add Exercise</h2>
           <div id="exList" class="panel-body">
-            <input class="textField" type="text" placeholder="search">
+            <input @input=${(e)=>search(e)} id"exSearch" class="textField" type="text" placeholder="search">
             ${Object.entries(item).map(([key, ex]) => html `
-              <article @click=${(e)=>onChoose(e, ex, day)} id="${key}" class="card card--pill">
+              <article @click=${(e)=>onChoose(e, ex, day)} id="${key}" name="exercises" class="card card--pill">
                 <h2 class="card-header">${ex.name}</h2>
               </article>
               `)}
           </div>
         </article>
-        <button id="addBtn" type="button" class="btn--lg">ADD</button>
+        <button id="popupBtn" type="button" class="btn--lg">CANCEL</button>
       </section>
 `;
 
@@ -64,7 +64,9 @@ function onChoose (e, ex, day){
   const rootPopup = document.querySelector("#popup");
   root.innerHTML = '';
   
-  document.querySelector("#addBtn").addEventListener("click", (e)=>{
+  let popupBtn = document.querySelector("#popupBtn");
+  popupBtn.textContent = "ADD";
+  popupBtn.addEventListener("click", (e)=>{
     let reps = Number(document.querySelector("#reps").value);
 
     let cloneEx = JSON.parse(JSON.stringify(ex));
@@ -88,4 +90,16 @@ function addEx(e, day) {
 export function editWorkoutView (data){
   const root = document.querySelector('main');
   render(workoutEditTemplate(data), root);
+}
+
+function search(e){
+  let input = e.target.value.toLowerCase();
+
+  let articles = document.querySelectorAll('article[name="exercises"]');
+  articles.forEach(article => {article.style.display = 'none';});
+
+  articles.forEach(article => {
+    let exName = article.children[0].textContent.toLowerCase();
+    exName.includes(input)? article.style.display = '': article.style.display = 'none';
+  })
 }
