@@ -17,7 +17,7 @@ const myWorkoutTemplate = (item) => html `
 `;
 
 const doExerciseTemplate = (item) => html `
-<section class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<section class="modal-overlay">
   <article class="panel panel--modal">
     <h2 id="modal-title" class="panel-header">${item.name}</h2>
 

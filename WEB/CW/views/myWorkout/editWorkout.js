@@ -22,7 +22,7 @@ const workoutEditTemplate = (item) => html `
 `;
 
 const addExerciseTemplate = (item, day) => html `
-<section class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<section class="modal-overlay">
         <article  class="panel panel--modal">
           <h2 id="modal-title" class="panel-header">Add Exercise</h2>
           <div id="exList" class="panel-body">
