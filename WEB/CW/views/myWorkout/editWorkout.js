@@ -64,10 +64,13 @@ function onChoose (e, ex, day){
   const rootPopup = document.querySelector("#popup");
   root.innerHTML = '';
   
+  render(selectedExerciseTemplate(ex), root);
+  
+  let reps = Number(document.querySelector("#reps").value);
+  
   let popupBtn = document.querySelector("#popupBtn");
   popupBtn.textContent = "ADD";
   popupBtn.addEventListener("click", (e)=>{
-    let reps = Number(document.querySelector("#reps").value);
 
     let cloneEx = JSON.parse(JSON.stringify(ex));
     for (let set in cloneEx.sets){
@@ -79,12 +82,16 @@ function onChoose (e, ex, day){
     page.redirect('/myworkout/edit');
   })
 
-  render(selectedExerciseTemplate(ex), root);
 }
 
 function addEx(e, day) {
-    const root = document.querySelector('#popup');
-    render(addExerciseTemplate(exercisesList, day), root);
+  const root = document.querySelector('#popup');
+  render(addExerciseTemplate(exercisesList, day), root);
+
+  let popupBtn = document.querySelector("#popupBtn");
+  popupBtn.addEventListener('click', (e)=>{
+    render(html ``, root);
+  })
 }
 
 export function editWorkoutView (data){

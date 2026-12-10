@@ -270,8 +270,10 @@ section {
 }
 
 .panel-footer {
-  padding: 12px 32px 18px;
+  padding: 12px 32px 12px;
   flex-shrink: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .modal-overlay {
