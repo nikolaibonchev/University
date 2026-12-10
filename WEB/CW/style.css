@@ -101,6 +101,14 @@ body {
 /* ===========================
    Main Layout & Shared Titles
    =========================== */
+
+label {
+  font-size: 1.35rem;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+}
+
 main {
   max-width: 2048px;
   margin: 0 auto;
@@ -226,10 +234,12 @@ section {
 }
 
 .panel-body {
+  max-height: 500px;
   flex: 1;
   padding: 18px 14px 18px 20px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 18px;
   overflow-y: auto;
   /* Тънък черен скролбар за Firefox */
@@ -426,7 +436,7 @@ section {
 
 .progress-bar-fill {
   /* Set to 85% to match visual proportion, or change to 75% for exact 3/4 */
-  width: 75%;
+  width: 25%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(

@@ -5,7 +5,7 @@ const progressionTemplate = (item) => html `
       <div class="week-main">
         <h1 class="section-title">Week ${item.week} - progress</h1>
 
-        <div class="progress-bar-track" role="progressbar" aria-valuenow="${item.summary.trainedDaysCount}" aria-valuemin="0" aria-valuemax="${item.summary.targetTrainingDays}">
+        <div class="progress-bar-track" role="progressbar">
           <div class="progress-bar-fill">
             <p class="progress-bar-text">${item.summary.trainedDaysCount} of ${item.summary.targetTrainingDays} workouts</p>
           </div>

@@ -188,9 +188,128 @@ export let data = {
   week: 49
 };
 
-let exercisesList = {
-
-}
+export let exercisesList = {
+  id1: {
+    name: "Push-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id2: {
+    name: "Parallel Bar Dips",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id3: {
+    name: "Pike Push-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id4: {
+    name: "Pull-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id5: {
+    name: "Australian Pull-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id6: {
+    name: "Chin-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id7: {
+    name: "Bulgarian Split Squats (per leg)",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id8: {
+    name: "Jump Squats",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id9: {
+    name: "Calf Raises",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id10: {
+    name: "Diamond Push-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id11: {
+    name: "Neutral Grip Pull-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id12: {
+    name: "Bench Dips",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id13: {
+    name: "Hanging Leg Raises",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id14: {
+    name: "V-ups",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+  id15: {
+    name: "Superman Back Extensions",
+    sets: {
+      set_1: { actualReps: 0, targetReps: 0 },
+      set_2: { actualReps: 0, targetReps: 0 },
+      set_3: { actualReps: 0, targetReps: 0 },
+    }
+  },
+};
 
 export function getToday(data){
   for (let [key, day] of Object.entries(data.days)){
@@ -232,5 +351,15 @@ function updateDay (){
     if(exercises[ex].completed == true) numCompleted++;
   }
   
-  numCompleted == exAmount? data.days[today].isDayCompleted = true : data.days[today].isDayCompleted = false;
+  numCompleted == exAmount? (data.days[today].isDayCompleted = true) : data.days[today].isDayCompleted = false;
+}
+
+export function addExercise(ex, day) {
+  let exAmount = Object.keys(data.days[day].exercises).length;
+
+  data.days[day].exercises[`ex_${++exAmount}`] = {
+    ...ex,
+    completed: false,
+    moreCount: 0
+  };
 }

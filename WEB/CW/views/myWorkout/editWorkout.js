@@ -1,4 +1,6 @@
 import { html, render } from 'https://unpkg.com/lit-html?module';
+import { exercisesList, data, addExercise } from '../../utility/data.js';
+import page from "//unpkg.com/page/page.mjs";
 
 const workoutEditTemplate = (item) => html `
 <section aria-label="Edit Workout">
@@ -11,7 +13,7 @@ const workoutEditTemplate = (item) => html `
                     ${populateEditDays(value)}
               </div>
               <footer class="panel-footer">
-                <button @click=${(e) => addEx(e)} type="button" class=".btn--full">ADD</button>
+                <button @click=${(e) => addEx(e, day)} type="button" class=".btn--full">ADD</button>
               </footer>
               </article>
       `)}
@@ -19,17 +21,32 @@ const workoutEditTemplate = (item) => html `
     </section>
 `;
 
-const addExerciseTemplate = () => html `
+const addExerciseTemplate = (item, day) => html `
 <section class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <article class="panel panel--modal">
+        <article  class="panel panel--modal">
           <h2 id="modal-title" class="panel-header">Add Exercise</h2>
-          <div class="panel-body">
+          <div id="exList" class="panel-body">
             <input class="textField" type="text" placeholder="search">
+            ${Object.entries(item).map(([key, ex]) => html `
+              <article @click=${(e)=>onChoose(e, ex, day)} id="${key}" class="card card--pill">
+                <h2 class="card-header">${ex.name}</h2>
+              </article>
+              `)}
           </div>
         </article>
-        <button type="button" class="btn--lg">DONE</button>
+        <button id="addBtn" type="button" class="btn--lg">ADD</button>
       </section>
-`; 
+`;
+
+const selectedExerciseTemplate = (ex) => html`
+  <article class="card card--pill">
+    <h2 class="card-header">${ex.name}</h2>
+
+    <label for="reps">Target reps:</label>
+    <input id="reps" class="textField" type="text" onInput="this.value = this.value.replace(/[^0-9]/g, '')"/>
+
+  </article>
+`;
 
 function populateEditDays (day){
   return Object.values(day.exercises).map(ex => html `
@@ -42,9 +59,30 @@ function populateEditDays (day){
     `)
 }
 
-function addEx(e) {
+function onChoose (e, ex, day){
+  const root = document.querySelector("#exList");
+  const rootPopup = document.querySelector("#popup");
+  root.innerHTML = '';
+  
+  document.querySelector("#addBtn").addEventListener("click", (e)=>{
+    let reps = Number(document.querySelector("#reps").value);
+
+    let cloneEx = JSON.parse(JSON.stringify(ex));
+    for (let set in cloneEx.sets){
+      cloneEx.sets[set].targetReps = reps;
+    }
+
+    addExercise(cloneEx, day);
+    render(html ``, rootPopup);
+    page.redirect('/myworkout/edit');
+  })
+
+  render(selectedExerciseTemplate(ex), root);
+}
+
+function addEx(e, day) {
     const root = document.querySelector('#popup');
-    render(addExerciseTemplate(), root);
+    render(addExerciseTemplate(exercisesList, day), root);
 }
 
 export function editWorkoutView (data){
